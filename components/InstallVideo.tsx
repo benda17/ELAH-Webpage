@@ -9,11 +9,11 @@ const BASE = INSTALL_VIDEO_URL.replace(/\.mp4$/, "");
 const CHAPTERS = [
   { label: "Sign up", start: 25 },
   { label: "Cloudflare", start: 80 },
-  { label: "WordPress", start: 150 },
-  { label: "Next.js / Node", start: 205 },
-  { label: "Python", start: 275 },
-  { label: "Site builder", start: 330 },
-  { label: "Verify and set rules", start: 375 },
+  { label: "WordPress", start: 154 },
+  { label: "Next.js / Node", start: 213 },
+  { label: "Python", start: 308 },
+  { label: "Site builder", start: 380 },
+  { label: "Verify and set rules", start: 440 },
 ] as const;
 
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
@@ -41,7 +41,7 @@ export default function InstallVideo() {
         Watch: how to install ELAH on your website
       </h2>
       <p className="mt-1.5 max-w-3xl text-[15px] leading-relaxed text-muted">
-        Seven minutes, with a chapter for each way your site may be hosted.
+        About eight minutes, with a chapter for each way your site may be hosted.
       </p>
       {/* The subtitles are burned in, so the captions track stays off until someone turns it on. */}
       <video
@@ -71,8 +71,7 @@ export default function InstallVideo() {
         ))}
       </ul>
       <p className="mt-5 max-w-3xl text-[15px] leading-relaxed text-muted">
-        The steps on your website&apos;s page in your dashboard are newer than the video. Where they differ, follow
-        those, above all for Python and Next.js.
+        Your dashboard shows these steps with your own values filled in.
       </p>
     </section>
   );

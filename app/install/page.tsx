@@ -44,8 +44,8 @@ const STEPS = [
     body: (
       <>
         <strong className="text-ink">Settings → Domains &amp; Routes</strong>: add{" "}
-        <code className="mono">yourdomain.com/*</code>. Only the address you connected counts, so let your other one (with or
-        without www.) redirect to it.
+        <code className="mono">yourdomain.com/*</code> and <code className="mono">www.yourdomain.com/*</code>. Only the
+        address you connected counts: let the other one redirect to it, or connect it as its own website.
       </>
     ),
   },

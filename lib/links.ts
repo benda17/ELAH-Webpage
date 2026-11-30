@@ -4,7 +4,7 @@ export const SIGNUP_URL = `${GATE_URL}/signup`;
 export const LOGIN_URL = `${GATE_URL}/login`;
 
 // The install video. Its poster and captions are next to it (-poster.jpg, .en.vtt).
-export const INSTALL_VIDEO_URL = "https://elah-media.vercel.app/install-tutorial-v1.mp4";
+export const INSTALL_VIDEO_URL = "https://elah-media.vercel.app/install-tutorial-v2.1.mp4";
 
 // Live demo sites running APACT.
 export const DEMO_BOOKING_URL = "https://naviyahu.elahsecurity.com";
