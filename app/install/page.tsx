@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import InstallVideo from "@/components/InstallVideo";
 import PageShell from "@/components/PageShell";
 import { GATE_URL, SIGNUP_URL } from "@/lib/links";
 
 export const metadata: Metadata = {
   title: "Install · ELAH APACT",
-  description: "Put APACT on your website with one Cloudflare Worker. About five minutes, no code on your site.",
+  description: "Put APACT on your website in about five minutes: Cloudflare, WordPress, Next.js, Python or a site builder.",
   alternates: { canonical: "/install" },
 };
 
@@ -43,17 +44,18 @@ const STEPS = [
     body: (
       <>
         <strong className="text-ink">Settings → Domains &amp; Routes</strong>: add{" "}
-        <code className="mono">yourdomain.com/*</code> (and <code className="mono">www.yourdomain.com/*</code>).
+        <code className="mono">yourdomain.com/*</code> and <code className="mono">www.yourdomain.com/*</code>. Only the
+        address you connected counts: let the other one redirect to it, or connect it as its own website.
       </>
     ),
   },
   {
-    title: "Check it",
+    title: "Verify it",
     body: (
       <>
-        Press <strong className="text-ink">Check install</strong> in your dashboard, or open{" "}
-        <code className="mono">https://yourdomain.com/elah/healthz</code>. It should say{" "}
-        <code className="mono">{`{"ok":true}`}</code>. Agent visits start showing in your report.
+        Open <code className="mono">https://yourdomain.com/elah/healthz</code>. It should say{" "}
+        <code className="mono">{`{"ok":true,"site":"…"}`}</code>. Then press{" "}
+        <strong className="text-ink">Verify</strong> in your dashboard. Nothing works until your site is verified.
       </>
     ),
   },
@@ -63,9 +65,11 @@ export default function InstallPage() {
   return (
     <PageShell
       eyebrow="Install"
-      title="One Cloudflare Worker. About five minutes."
-      lead="Your domain's DNS needs to be on Cloudflare. Nothing in your site's code changes. If ELAH can't be reached, your site keeps working."
+      title="About five minutes, however your site is hosted."
+      lead="On Cloudflare, nothing in your site's code changes. On WordPress, Next.js, Python or a site builder, your dashboard shows the steps for your host. If ELAH can't be reached, your site keeps working."
     >
+      <InstallVideo />
+      <h2 className="mb-5 mt-14 text-lg font-semibold tracking-tight text-ink">On Cloudflare, step by step</h2>
       <ol className="grid grid-cols-[minmax(0,1fr)] gap-4">
         {STEPS.map((step, i) => (
           <li key={step.title} className="glass flex gap-4 rounded-2xl p-5 sm:gap-5 sm:p-6">
