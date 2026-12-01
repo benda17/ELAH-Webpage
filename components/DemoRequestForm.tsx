@@ -180,6 +180,7 @@ export default function DemoRequestForm() {
       </div>
       <button
         type="submit"
+        data-elah-decision="account"
         disabled={status === "saving"}
         className="inline-flex min-h-[44px] w-full items-center justify-center rounded-full bg-button px-5 text-[14px] font-semibold text-white shadow-button transition hover:bg-brand-hover disabled:opacity-50"
       >
