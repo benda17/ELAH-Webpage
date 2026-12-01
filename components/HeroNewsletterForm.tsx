@@ -10,6 +10,8 @@ export default function HeroNewsletterForm() {
   const [message, setMessage] = useState<string | null>(null);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
+    // ELAH holds the first submit while it reports the click, then submits again. Sending both would post twice.
+    if (event.defaultPrevented) return;
     event.preventDefault();
     setMessage(null);
 
@@ -87,6 +89,7 @@ export default function HeroNewsletterForm() {
         />
         <button
           type="submit"
+          data-elah-decision="account"
           disabled={status === "saving"}
           className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-line-2 bg-ov/[0.06] px-6 text-[15px] font-medium text-ink transition hover:border-dim hover:bg-ov/[0.09] disabled:opacity-50"
         >

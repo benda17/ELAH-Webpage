@@ -1,4 +1,6 @@
 import type { Metadata, Viewport } from "next";
+import { elahScript } from "@elah/gate";
+import { ELAH_SITE_ID, elahOn } from "@/lib/elah";
 import "./globals.css";
 
 // Light by default, dark from the theme switch, as in ELAH's other apps. The theme-color meta is set by the
@@ -110,7 +112,10 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        {elahOn ? <script {...elahScript(ELAH_SITE_ID)} defer /> : null}
+      </body>
     </html>
   );
 }

@@ -18,6 +18,8 @@ export default function DemoRequestForm() {
   const [message, setMessage] = useState<string | null>(null);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
+    // ELAH holds the first submit while it reports the click, then submits again. Sending both would post twice.
+    if (event.defaultPrevented) return;
     event.preventDefault();
     setMessage(null);
     setStatus("saving");
@@ -180,6 +182,7 @@ export default function DemoRequestForm() {
       </div>
       <button
         type="submit"
+        data-elah-decision="data_sharing"
         disabled={status === "saving"}
         className="inline-flex min-h-[44px] w-full items-center justify-center rounded-full bg-button px-5 text-[14px] font-semibold text-white shadow-button transition hover:bg-brand-hover disabled:opacity-50"
       >
