@@ -1,0 +1,39 @@
+{
+  "name": "@elah/gate",
+  "version": "0.3.0",
+  "description": "Connect a Node or Next.js website to the ELAH Gate: verify signed reports and flow signals, and serve the gate under your own address.",
+  "type": "module",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
+    "./next": {
+      "types": "./next.d.ts",
+      "default": "./next.js"
+    }
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "next.js",
+    "next.d.ts",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18.17"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "jose": "^6.2.15"
+  },
+  "license": "UNLICENSED",
+  "private": true,
+  "devDependencies": {
+    "jsdom": "^26.1.0"
+  }
+}
