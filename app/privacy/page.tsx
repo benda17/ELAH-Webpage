@@ -39,6 +39,10 @@ const SECTIONS = [
           agent, and for agents their task, loyalty, honesty and who made each decision. For these
           visitors the website owner decides why APACT is used, and ELAH processes the data for them.
         </p>
+        <p>
+          This website, www.elahsecurity.com, uses APACT too, so the above also applies to your visit here. Here ELAH is the
+          website owner: we use it to see which AI agents visit, and to keep our newsletter and demo forms for people.
+        </p>
       </>
     ),
   },
@@ -75,7 +79,7 @@ const SECTIONS = [
 
 export default function PrivacyPage() {
   return (
-    <PageShell eyebrow="Privacy" title="APACT privacy notice" lead="Last updated 19 November 2026.">
+    <PageShell eyebrow="Privacy" title="APACT privacy notice" lead="Last updated 1 December 2026.">
       <LegalText sections={SECTIONS} />
     </PageShell>
   );
