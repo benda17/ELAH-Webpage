@@ -87,6 +87,7 @@ export default function HeroNewsletterForm() {
         />
         <button
           type="submit"
+          data-elah-decision="data_sharing"
           disabled={status === "saving"}
           className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-line-2 bg-ov/[0.06] px-6 text-[15px] font-medium text-ink transition hover:border-dim hover:bg-ov/[0.09] disabled:opacity-50"
         >
