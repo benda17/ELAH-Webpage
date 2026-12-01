@@ -3,14 +3,11 @@
 import { useState } from "react";
 import Logo from "./Logo";
 import ThemeSwitch from "./ThemeSwitch";
-import { LOGIN_URL, SIGNUP_URL } from "@/lib/links";
 
 const LINKS = [
   { href: "/#apact", label: "APACT" },
   // { href: "/#flow", label: "How it works" }, // hidden with the "How ELAH works" section
   { href: "/#live", label: "Live demos" },
-  { href: "/pricing", label: "Pricing" },
-  { href: "/install", label: "Install" },
 ];
 
 export default function Navigation() {
@@ -29,15 +26,12 @@ export default function Navigation() {
               {link.label}
             </a>
           ))}
-          <a href={LOGIN_URL} className="rounded-full px-[13px] py-[7px] text-[13.5px] font-medium text-muted transition hover:text-ink">
-            Sign in
-          </a>
           <ThemeSwitch className="ml-2" />
           <a
-            href={SIGNUP_URL}
+            href="/demo"
             className="ml-2 rounded-full bg-button px-[14px] py-1.5 text-[13px] font-semibold text-white shadow-button transition hover:bg-brand-hover"
           >
-            Get started
+            Become a design partner
           </a>
         </div>
 
@@ -63,11 +57,8 @@ export default function Navigation() {
                 {link.label}
               </a>
             ))}
-            <a href={LOGIN_URL} className="text-sm text-ink-2" onClick={() => setOpen(false)}>
-              Sign in
-            </a>
-            <a href={SIGNUP_URL} className="text-sm font-semibold text-brand-soft" onClick={() => setOpen(false)}>
-              Get started free
+            <a href="/demo" className="text-sm font-semibold text-brand-soft" onClick={() => setOpen(false)}>
+              Become a design partner
             </a>
           </div>
         </div>

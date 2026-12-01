@@ -34,8 +34,7 @@ export default function PageShell({
       <footer className="mx-auto flex max-w-[1080px] flex-col gap-4 border-t border-line px-6 py-8 sm:flex-row sm:items-center sm:justify-between">
         <Logo size="sm" />
         <nav className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-dim">
-          <a href="/pricing" className="hover:text-ink">Pricing</a>
-          <a href="/install" className="hover:text-ink">Install</a>
+          <a href="/demo" className="hover:text-ink">Design partners</a>
           <a href="/terms" className="hover:text-ink">Beta terms</a>
           <a href="/privacy" className="hover:text-ink">Privacy</a>
         </nav>
