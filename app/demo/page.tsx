@@ -46,8 +46,7 @@ export default function DemoPage() {
               See what AI agents are doing on your site.
             </h1>
             <p className="mt-5 max-w-md text-[16px] leading-relaxed text-muted">
-              Tell us who you are. We reply within one business day. Prefer to
-              start alone? <a href="https://gate.elahsecurity.com/signup" className="text-brand-soft underline underline-offset-2">Get started free</a>.
+              Tell us who you are. We reply within one business day.
             </p>
             <ul className="mt-10 space-y-6">
               {POINTS.map((point) => (
