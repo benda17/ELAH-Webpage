@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Logo from "./Logo";
 import ThemeSwitch from "./ThemeSwitch";
+import { XRAY_URL } from "@/lib/links";
 
 const LINKS = [
   { href: "/#apact", label: "APACT" },
@@ -26,6 +27,9 @@ export default function Navigation() {
               {link.label}
             </a>
           ))}
+          <a href={XRAY_URL} className="rounded-full px-[13px] py-[7px] text-[13.5px] font-medium text-muted transition hover:text-ink">
+            Scan your page for agents
+          </a>
           <ThemeSwitch className="ml-2" />
           <a
             href="/demo"
@@ -57,6 +61,9 @@ export default function Navigation() {
                 {link.label}
               </a>
             ))}
+            <a href={XRAY_URL} className="text-sm text-ink-2" onClick={() => setOpen(false)}>
+              Scan your page for agents
+            </a>
             <a href="/demo" className="text-sm font-semibold text-brand-soft" onClick={() => setOpen(false)}>
               Become a design partner
             </a>
