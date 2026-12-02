@@ -1,7 +1,8 @@
 import Navigation from "@/components/Navigation";
 import Hero from "@/components/Hero";
 import CaptchaBreak from "@/components/CaptchaBreak";
-import Apact from "@/components/Apact";
+// The "The product" block (CAPTCHA struck out, then APACT) is hidden; restore this import and <Apact /> below to bring it back.
+// import Apact from "@/components/Apact";
 import Shift from "@/components/Shift";
 // "How ELAH works" is hidden for now; restore this import and <AccessFlow /> below to bring it back.
 // import AccessFlow from "@/components/AccessFlow";
@@ -15,7 +16,7 @@ export default function Home() {
       <Navigation />
       <Hero />
       <CaptchaBreak />
-      <Apact />
+      {/* <Apact /> */}
       <Shift />
       {/* <AccessFlow /> */}
       <Verifies />
