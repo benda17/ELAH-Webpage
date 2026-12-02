@@ -17,7 +17,7 @@ const ROWS = [
 
 export default function Shift() {
   return (
-    <section id="shift" className="relative scroll-mt-24 border-t border-line px-6 py-28 sm:py-32">
+    <section id="apact" className="relative scroll-mt-24 border-t border-line px-6 py-28 sm:py-32">
       <div className="mx-auto max-w-[1200px]">
         <Reveal>
           <p className="mono text-[11px] uppercase tracking-[0.22em] text-brand-soft">The shift</p>
