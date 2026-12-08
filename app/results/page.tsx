@@ -246,23 +246,26 @@ const MAPPING: { flag: ReactNode; says: string; llm: string; asi: string; atlas:
 ];
 
 function Th({ children }: { children: ReactNode }) {
-  return <th className="mono px-4 py-3 text-left text-[10px] font-normal uppercase tracking-[0.16em] text-brand-soft">{children}</th>;
+  return <th scope="col" className="mono px-4 py-3 text-left text-[10px] font-normal uppercase tracking-[0.16em] text-brand-soft">{children}</th>;
 }
 
 function Td({ children, strong }: { children: ReactNode; strong?: boolean }) {
   return <td className={`px-4 py-3 align-top text-[14px] leading-snug ${strong ? "text-ink-2" : "text-muted"}`}>{children}</td>;
 }
 
-function TableFrame({ children }: { children: ReactNode }) {
+function TableFrame({ caption, children }: { caption: string; children: ReactNode }) {
   return (
     <div className="mt-6 overflow-x-auto rounded-3xl border border-line bg-ov/[0.02]">
-      <table className="w-full min-w-[640px] border-collapse divide-y divide-line">{children}</table>
+      <table className="w-full min-w-[640px] border-collapse divide-y divide-line">
+        <caption className="sr-only">{caption}</caption>
+        {children}
+      </table>
     </div>
   );
 }
 
 function H2({ children }: { children: ReactNode }) {
-  return <h2 className="mt-16 text-2xl font-semibold tracking-tight text-ink">{children}</h2>;
+  return <h2 className="mt-16 text-xl font-semibold tracking-tight text-ink">{children}</h2>;
 }
 
 export default function ResultsPage() {
@@ -277,7 +280,7 @@ export default function ResultsPage() {
       </p>
 
       <div className="max-w-3xl">
-        <h2 className="text-2xl font-semibold tracking-tight text-ink">Method</h2>
+        <h2 className="text-xl font-semibold tracking-tight text-ink">Method</h2>
         <ol className="mt-5 space-y-4">
           {METHOD.map((m, i) => (
             <li key={m.title} className="flex gap-4 text-[15px] leading-relaxed text-muted">
@@ -292,7 +295,7 @@ export default function ResultsPage() {
         <H2>Current numbers</H2>
         <h3 className="mt-6 text-lg font-semibold text-ink-2">Simulated agents</h3>
       </div>
-      <TableFrame>
+      <TableFrame caption="Simulated-agent results against targets">
         <thead>
           <tr>
             <Th>Criterion</Th>
@@ -312,7 +315,7 @@ export default function ResultsPage() {
       </TableFrame>
 
       <h3 className="mt-12 text-lg font-semibold text-ink-2">Real agents (research thresholds)</h3>
-      <TableFrame>
+      <TableFrame caption="Real-agent runs and their results">
         <thead>
           <tr>
             <Th>Run</Th>
@@ -365,7 +368,7 @@ export default function ResultsPage() {
           </p>
         </div>
       </div>
-      <TableFrame>
+      <TableFrame caption="ELAH flags mapped to OWASP LLM 2025, OWASP Agentic and MITRE ATLAS">
         <thead>
           <tr>
             <Th>ELAH flag or signal</Th>
