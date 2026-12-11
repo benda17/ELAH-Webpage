@@ -53,6 +53,18 @@ const SECTIONS = [
     ),
   },
   {
+    title: "Second opinion from an AI model",
+    body: (
+      <p>
+        When our own rules can’t tell whether a visitor is a person or an automated agent, APACT may ask Anthropic’s
+        Claude API for a second opinion. It is sent the browser’s user agent, TLS fingerprint, country and time zone, the
+        counts and timings described above, and our rules’ findings. It is never sent what a visitor types, the values in
+        links, or an IP address. We keep only the model’s answer (agent, person or unsure, how sure, and short reasons)
+        with the visit summary.
+      </p>
+    ),
+  },
+  {
     title: "Cookies",
     body: (
       <p>
@@ -75,7 +87,7 @@ const SECTIONS = [
 
 export default function PrivacyPage() {
   return (
-    <PageShell eyebrow="Privacy" title="APACT privacy notice" lead="Last updated 19 November 2026.">
+    <PageShell eyebrow="Privacy" title="APACT privacy notice" lead="Last updated 11 December 2026.">
       <LegalText sections={SECTIONS} />
     </PageShell>
   );
