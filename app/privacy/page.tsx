@@ -39,6 +39,12 @@ const SECTIONS = [
           agent, and for agents their task, loyalty, honesty and who made each decision. For these
           visitors the website owner decides why APACT is used, and ELAH processes the data for them.
         </p>
+        <p>
+          We also keep some of these counts and timings, the browser facts above and our own findings for each visit, to
+          train and test ELAH’s own detection so it tells people from software more accurately. This never includes what
+          a visitor types, the values in links, user agents or IP addresses. It is stored in the EU and isn’t shared with
+          anyone else.
+        </p>
       </>
     ),
   },
@@ -75,7 +81,7 @@ const SECTIONS = [
 
 export default function PrivacyPage() {
   return (
-    <PageShell eyebrow="Privacy" title="APACT privacy notice" lead="Last updated 19 November 2026.">
+    <PageShell eyebrow="Privacy" title="APACT privacy notice" lead="Last updated 11 December 2026.">
       <LegalText sections={SECTIONS} />
     </PageShell>
   );
