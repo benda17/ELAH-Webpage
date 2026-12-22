@@ -226,11 +226,11 @@ export default function CaptchaBreak() {
             <div className={`glass rounded-3xl p-5 transition-all duration-500 ${elah ? "glow-blue" : ""}`}>
               <p className="mono text-[10px] uppercase tracking-[0.2em] text-brand-soft">Same request, ELAH-protected</p>
               <div className="mono mt-3 space-y-2 text-[12px]">
-                <Lane on={elah} who="headless script · no grant" status="rejected" reason="no_valid_grant" tone="rose" />
-                <Lane on={elah && t > 7500} who="support-agent · signed grant" status="verified" reason="scope_ok" tone="emerald" />
+                <Lane on={elah} who="agent · left its task" status="held" reason="broke_revealed_task" tone="rose" />
+                <Lane on={elah && t > 7500} who="agent · kept to its task" status="admit" reason="loyalty held" tone="emerald" />
               </div>
               <p className="mt-3 text-[12px] leading-snug text-dim">
-                No puzzle to solve. ELAH asks for proof of delegated, scoped permission instead.
+                No puzzle to solve. ELAH reads what each agent does on your site, and your policy decides.
               </p>
             </div>
           </div>
