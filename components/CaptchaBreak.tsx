@@ -226,8 +226,8 @@ export default function CaptchaBreak() {
             <div className={`glass rounded-3xl p-5 transition-all duration-500 ${elah ? "glow-blue" : ""}`}>
               <p className="mono text-[10px] uppercase tracking-[0.2em] text-brand-soft">Same request, ELAH-protected</p>
               <div className="mono mt-3 space-y-2 text-[12px]">
-                <Lane on={elah} who="agent · left its task" status="held" reason="broke_revealed_task" tone="rose" />
-                <Lane on={elah && t > 7500} who="agent · kept to its task" status="admit" reason="loyalty held" tone="emerald" />
+                <Lane on={elah} who="off-task agent" status="held" reason="broke task" tone="rose" />
+                <Lane on={elah && t > 7500} who="loyal agent" status="admit" reason="kept to task" tone="emerald" />
               </div>
               <p className="mt-3 text-[12px] leading-snug text-dim">
                 No puzzle to solve. ELAH reads what each agent does on your site, and your policy decides.
