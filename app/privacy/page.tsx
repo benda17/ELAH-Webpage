@@ -31,13 +31,22 @@ const SECTIONS = [
         <p>
           We also see the browser’s user agent, the time zone and country its connection comes from, a TLS fingerprint, any
           signature an AI agent sends to identify itself, and, if the website sends it, its bot manager’s score. We don’t
-          store IP addresses. Values that look like email addresses, secrets or long numbers are removed from links before
-          anything is kept.
+          store IP addresses. In the part of a link after the question mark, values that look like email addresses, secrets
+          or long numbers are removed before anything is kept. The page address before it is kept as it is.
+        </p>
+        <p>
+          We also receive technical details about the browser and device: operating system, browser brand, graphics card,
+          processor count, memory, screen and window size, touch support, number of languages, and signs that an automation
+          tool is running. We use them to tell people from automated agents.
         </p>
         <p>
           From this we produce a summary of each visit for the website owner: whether the visitor was likely a person or an
           agent, and for agents their task, loyalty, honesty and who made each decision. For these
           visitors the website owner decides why APACT is used, and ELAH processes the data for them.
+        </p>
+        <p>
+          Part of our analysis is experimental: we record its result to check its accuracy, but it doesn’t change how a
+          visitor is treated.
         </p>
       </>
     ),
@@ -48,7 +57,17 @@ const SECTIONS = [
       <p>
         APACT runs on Vercel in Frankfurt (EU), and account and visit data is stored in a Supabase Postgres database in
         Ireland (EU). Sign-in emails are sent through Resend, from its Ireland region. The Cloudflare Worker runs in the website owner’s own
-        Cloudflare account.
+        Cloudflare account. We keep backups for 14 days, on an encrypted ELAH computer and, encrypted, in a private GitHub
+        repository. GitHub may store them outside the EU.
+      </p>
+    ),
+  },
+  {
+    title: "How long we keep it",
+    body: (
+      <p>
+        We delete visit data from customers’ websites 90 days after the visit. Totals that don’t describe individual visits
+        may be kept for about 13 months. We may keep visits to ELAH’s own test websites longer, for research.
       </p>
     ),
   },
@@ -75,7 +94,7 @@ const SECTIONS = [
 
 export default function PrivacyPage() {
   return (
-    <PageShell eyebrow="Privacy" title="APACT privacy notice" lead="Last updated 19 November 2026.">
+    <PageShell eyebrow="Privacy" title="APACT privacy notice" lead="Last updated 24 December 2026.">
       <LegalText sections={SECTIONS} />
     </PageShell>
   );
