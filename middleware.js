@@ -1,4 +1,4 @@
-import { createElahMiddleware, wantsJson } from "@elah/gate/next";
+import { createElahMiddleware, wantsJson } from "@elah_security/gate/next";
 
 // Next.js 14. The kit's Next.js 16 form is proxy.js exporting proxy.
 // Points are this site's two posts. There is no checkout or signup.
