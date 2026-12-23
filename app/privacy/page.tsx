@@ -47,7 +47,7 @@ const SECTIONS = [
     body: (
       <p>
         APACT runs on Vercel in Frankfurt (EU), and account and visit data is stored in a Supabase Postgres database in
-        Ireland (EU). Sign-in emails are sent through Google. The Cloudflare Worker runs in the website owner’s own
+        Ireland (EU). Sign-in emails are sent through Resend, from its Ireland region. The Cloudflare Worker runs in the website owner’s own
         Cloudflare account.
       </p>
     ),
