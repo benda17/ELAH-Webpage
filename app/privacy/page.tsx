@@ -40,6 +40,10 @@ const SECTIONS = [
           tool is running. We use them to tell people from automated agents.
         </p>
         <p>
+          On phones and tablets we also receive counts and averages of how the screen is touched, such as tap length, swipe
+          speed and touch size. We do not receive the path of a finger or use motion sensors.
+        </p>
+        <p>
           From this we produce a summary of each visit for the website owner: whether the visitor was likely a person or an
           agent, and for agents their task, loyalty, honesty and who made each decision. For these
           visitors the website owner decides why APACT is used, and ELAH processes the data for them.
