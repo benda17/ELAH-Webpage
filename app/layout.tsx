@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { elahScript } from "@elah/gate";
+import { elahScript } from "@elah_security/gate";
 import "./globals.css";
 
 // Light by default, dark from the theme switch, as in ELAH's other apps. The theme-color meta is set by the
