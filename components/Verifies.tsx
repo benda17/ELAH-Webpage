@@ -70,7 +70,9 @@ export default function Verifies() {
             {CHECKS.map((check, i) => (
               <li
                 key={check.name}
+                tabIndex={0}
                 onMouseEnter={() => setActive(i)}
+                onFocus={() => setActive(i)}
                 className={`rounded-2xl border p-5 transition-colors duration-300 ${
                   active === i ? "border-brand/60 bg-brand/10" : "border-line bg-ov/[0.025]"
                 }`}
@@ -85,9 +87,9 @@ export default function Verifies() {
           <Reveal delay={120} className="glass relative overflow-hidden rounded-3xl">
             <div className="flex items-center justify-between border-b border-line px-5 py-3">
               <p className="mono text-[10px] uppercase tracking-[0.2em] text-dim">Signals your site receives</p>
-              <p className="mono text-[10px] text-dim">hover a check</p>
+              <p className="mono text-[10px] text-dim">point at a check</p>
             </div>
-            <pre className="mono overflow-x-auto px-2 py-4 text-[12px] leading-[1.9]">
+            <pre tabIndex={0} aria-label="Example of the signals your site receives" className="mono overflow-x-auto px-2 py-4 text-[12px] leading-[1.9]">
               {REQUEST.map(([line, color], i) => (
                 <div
                   key={i}

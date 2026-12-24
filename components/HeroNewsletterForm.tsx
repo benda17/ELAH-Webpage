@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useRef, useState } from "react";
 import { landingApiUrl } from "@/lib/landing-api";
 
 export default function HeroNewsletterForm() {
@@ -8,6 +8,8 @@ export default function HeroNewsletterForm() {
   const [consent, setConsent] = useState(false);
   const [status, setStatus] = useState<"idle" | "saving" | "ok" | "error">("idle");
   const [message, setMessage] = useState<string | null>(null);
+  const [needsConsent, setNeedsConsent] = useState(false);
+  const consentRef = useRef<HTMLInputElement>(null);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -16,6 +18,8 @@ export default function HeroNewsletterForm() {
     if (!consent) {
       setStatus("error");
       setMessage("Check the box to confirm you want the ELAH weekly newsletter by email.");
+      setNeedsConsent(true);
+      consentRef.current?.focus();
       return;
     }
 
@@ -96,9 +100,15 @@ export default function HeroNewsletterForm() {
       </div>
       <label className="flex items-start gap-2.5 text-[13px] leading-snug text-muted">
         <input
+          ref={consentRef}
           type="checkbox"
           checked={consent}
-          onChange={(e) => setConsent(e.target.checked)}
+          aria-invalid={needsConsent || undefined}
+          aria-describedby={needsConsent ? "hero-newsletter-message" : undefined}
+          onChange={(e) => {
+            setConsent(e.target.checked);
+            setNeedsConsent(false);
+          }}
           className="mt-0.5 h-4 w-4 shrink-0 accent-brand"
         />
         <span>
@@ -106,18 +116,14 @@ export default function HeroNewsletterForm() {
           the list — we will not add you without this.
         </span>
       </label>
-      {message ? (
-        <p
-          className={
-            status === "ok"
-              ? "text-[13px] text-ok-ink"
-              : "text-[13px] text-bad-ink"
-          }
-          role="status"
-        >
-          {message}
-        </p>
-      ) : null}
+      {/* Always in the page, so screen readers hear the message when it appears. */}
+      <p
+        id="hero-newsletter-message"
+        role="status"
+        className={`text-[13px] empty:hidden ${status === "ok" ? "text-ok-ink" : "text-bad-ink"}`}
+      >
+        {message}
+      </p>
     </form>
   );
 }
