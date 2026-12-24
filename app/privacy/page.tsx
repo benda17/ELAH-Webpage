@@ -78,11 +78,18 @@ const SECTIONS = [
   {
     title: "Cookies",
     body: (
-      <p>
-        APACT sets only cookies it needs to work: a signed sign-in cookie for account holders, and short-lived signed
-        cookies (five to thirty minutes) on the visited website that carry one visit’s state and its signed result. No
-        advertising or analytics cookies.
-      </p>
+      <>
+        <p>
+          APACT sets only cookies it needs to work: a signed sign-in cookie for account holders, and short-lived signed
+          cookies (five to thirty minutes) on the visited website that carry one visit’s state and its signed result. No
+          advertising or analytics cookies.
+        </p>
+        <p>
+          In the browser tab’s own storage, APACT also keeps a random value, used for up to a minute to recognise messages
+          from the same visit, and a count of the reports it has sent, used for up to 30 minutes. Both are cleared when the
+          tab is closed.
+        </p>
+      </>
     ),
   },
   {
