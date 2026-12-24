@@ -31,22 +31,18 @@ export const metadata: Metadata = {
     shortcut: "/favicon-32.png?v=2",
     apple: "/apple-icon.png?v=2",
   },
+  // "./" is each page's own address; og: and twitter: titles and descriptions follow each page's own.
   alternates: {
-    canonical: "/",
+    canonical: "./",
   },
   openGraph: {
-    title: "ELAH APACT | The CAPTCHA for AI agents",
-    description:
-      "APACT tells your website what each AI agent was asked to do, whether it stayed loyal to its user, and whether it was honest. Invisible to people. Free beta.",
-    url: "https://www.elahsecurity.com",
+    url: "./",
     siteName: "ELAH Security",
     type: "website",
+    images: [{ url: "/brand/elah-email-logo-1024.png", width: 1024, height: 1024, alt: "ELAH" }],
   },
   twitter: {
-    card: "summary_large_image",
-    title: "ELAH APACT | The CAPTCHA for AI agents",
-    description:
-      "The CAPTCHA for AI agents: invisible to people, no questions for agents, a report on every agent's task.",
+    card: "summary",
   },
   robots: {
     index: true,
