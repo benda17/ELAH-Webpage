@@ -20,7 +20,7 @@ export default function Shift() {
     <section id="apact" className="relative scroll-mt-24 border-t border-line px-6 py-28 sm:py-32">
       <div className="mx-auto max-w-[1200px]">
         <Reveal>
-          <p className="mono text-[11px] uppercase tracking-[0.22em] text-brand-soft">The shift</p>
+          <p className="mono text-[11px] uppercase tracking-[0.22em] text-brand-soft">APACT · The shift</p>
           <h2 className="mt-4 max-w-3xl text-balance text-4xl font-semibold leading-[1.05] tracking-[-0.02em] text-ink sm:text-6xl">
             The web needs an answer beyond “Are you human?”
           </h2>

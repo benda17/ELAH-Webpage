@@ -89,7 +89,7 @@ export default function DemoRequestForm() {
         </h2>
         <p className="mt-3 text-[15px] leading-relaxed text-muted">
           Expect an email within one business day to schedule a 30-minute
-          walkthrough. No deck — we score a real agent path before a tool runs.
+          walkthrough. No deck: we look at what AI agents do on a real website, together.
         </p>
         <a
           href="https://drive.google.com/file/d/1mFHntfcK0G3sXlwkATMkwZEYge90iL-R/view"
