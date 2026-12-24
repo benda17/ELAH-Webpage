@@ -33,11 +33,11 @@ export default function CTA() {
       </div>
       <footer className="mx-auto mt-16 flex max-w-[1200px] flex-col gap-4 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between">
         <Logo size="sm" />
-        <nav className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-dim">
-          <a href="/#live" className="hover:text-ink">Live demos</a>
-          <a href="/demo" className="hover:text-ink">Design partners</a>
-          <a href="/terms" className="hover:text-ink">Beta terms</a>
-          <a href="/privacy" className="hover:text-ink">Privacy</a>
+        <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-1 text-sm text-dim">
+          <a href="/#live" className="py-1 hover:text-ink">Live demos</a>
+          <a href="/demo" className="py-1 hover:text-ink">Design partners</a>
+          <a href="/terms" className="py-1 hover:text-ink">Beta terms</a>
+          <a href="/privacy" className="py-1 hover:text-ink">Privacy</a>
         </nav>
       </footer>
     </section>

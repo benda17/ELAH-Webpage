@@ -28,6 +28,7 @@ export default function DemoPage() {
   return (
     <main className="min-h-screen">
       <Navigation />
+      <div id="content" tabIndex={-1} />
       <section className="relative overflow-hidden px-6 pb-24 pt-28">
         <div
           aria-hidden

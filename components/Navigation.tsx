@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Logo from "./Logo";
 import ThemeSwitch from "./ThemeSwitch";
 import { XRAY_URL } from "@/lib/links";
@@ -13,9 +13,21 @@ const LINKS = [
 
 export default function Navigation() {
   const [open, setOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setOpen(false);
+      toggleRef.current?.focus();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
 
   return (
-    <nav className="fixed inset-x-0 top-0 z-50 px-4 pt-3">
+    <nav aria-label="Main" className="fixed inset-x-0 top-0 z-50 px-4 pt-3">
       <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-4 rounded-full border border-line bg-nav-bg py-2 pl-5 pr-2.5 shadow-card backdrop-blur-[18px]">
         <a href="/" className="flex items-center" onClick={() => setOpen(false)}>
           <Logo size="sm" />
@@ -42,11 +54,12 @@ export default function Navigation() {
         <div className="flex items-center gap-2 md:hidden">
         <ThemeSwitch />
         <button
+          ref={toggleRef}
           type="button"
           className="mono rounded-full px-3 py-2 text-[11px] uppercase tracking-[0.16em] text-muted"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
-          aria-label="Toggle menu"
+          aria-controls="mobile-menu"
         >
           {open ? "Close" : "Menu"}
         </button>
@@ -54,7 +67,7 @@ export default function Navigation() {
       </div>
 
       {open ? (
-        <div className="mx-auto mt-2 max-w-[1200px] rounded-[22px] border border-line-2 bg-panel-2 px-6 py-5 shadow-card md:hidden">
+        <div id="mobile-menu" className="mx-auto mt-2 max-w-[1200px] rounded-[22px] border border-line-2 bg-panel-2 px-6 py-5 shadow-card md:hidden">
           <div className="flex flex-col gap-4">
             {LINKS.map((link) => (
               <a key={link.href} href={link.href} className="text-sm text-ink-2" onClick={() => setOpen(false)}>

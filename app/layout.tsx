@@ -113,6 +113,12 @@ export default function RootLayout({
         />
       </head>
       <body>
+        <noscript>
+          <style>{".reveal{opacity:1;transform:none}"}</style>
+        </noscript>
+        <a href="#content" className="skip-link">
+          Skip to content
+        </a>
         {children}
         {siteId ? <script {...elahScript(siteId)} defer /> : null}
       </body>

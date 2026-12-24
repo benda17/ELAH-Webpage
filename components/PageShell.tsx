@@ -17,6 +17,7 @@ export default function PageShell({
   return (
     <main className="landing min-h-screen overflow-x-clip bg-bg text-ink">
       <Navigation />
+      <div id="content" tabIndex={-1} />
       <section className="relative overflow-hidden px-6 pb-24 pt-32 sm:pt-36">
         <div
           aria-hidden
@@ -33,10 +34,10 @@ export default function PageShell({
       </section>
       <footer className="mx-auto flex max-w-[1080px] flex-col gap-4 border-t border-line px-6 py-8 sm:flex-row sm:items-center sm:justify-between">
         <Logo size="sm" />
-        <nav className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-dim">
-          <a href="/demo" className="hover:text-ink">Design partners</a>
-          <a href="/terms" className="hover:text-ink">Beta terms</a>
-          <a href="/privacy" className="hover:text-ink">Privacy</a>
+        <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-1 text-sm text-dim">
+          <a href="/demo" className="py-1 hover:text-ink">Design partners</a>
+          <a href="/terms" className="py-1 hover:text-ink">Beta terms</a>
+          <a href="/privacy" className="py-1 hover:text-ink">Privacy</a>
         </nav>
       </footer>
     </main>
