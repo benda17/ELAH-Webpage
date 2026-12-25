@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
 import { landingApiUrl } from "@/lib/landing-api";
 
 type Status = "idle" | "saving" | "ok" | "error";
@@ -16,6 +16,12 @@ export default function DemoRequestForm() {
   const [goal, setGoal] = useState("");
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState<string | null>(null);
+  const doneRef = useRef<HTMLHeadingElement>(null);
+
+  // The form is replaced by the confirmation, so focus goes there.
+  useEffect(() => {
+    if (status === "ok") doneRef.current?.focus();
+  }, [status]);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -78,18 +84,18 @@ export default function DemoRequestForm() {
         <p className="mono text-[10px] uppercase tracking-[0.16em] text-brand-soft">
           Request received
         </p>
-        <h2 className="mt-3 text-2xl font-semibold text-ink">
+        <h2 ref={doneRef} tabIndex={-1} className="mt-3 text-2xl font-semibold text-ink">
           We&apos;ll book a time with you.
         </h2>
         <p className="mt-3 text-[15px] leading-relaxed text-muted">
           Expect an email within one business day to schedule a 30-minute
-          walkthrough. No deck — we score a real agent path before a tool runs.
+          walkthrough. No deck: we look at what AI agents do on a real website, together.
         </p>
         <a
           href="https://drive.google.com/file/d/1mFHntfcK0G3sXlwkATMkwZEYge90iL-R/view"
           target="_blank"
           rel="noreferrer"
-          className="mt-6 inline-flex text-[14px] text-accent underline-offset-2 hover:underline"
+          className="mt-6 inline-flex text-[14px] text-brand-soft underline underline-offset-2"
         >
           Watch the product walkthrough while you wait
         </a>
@@ -191,7 +197,7 @@ export default function DemoRequestForm() {
         to a list from this form.
       </p>
       {message ? (
-        <p className="text-[13px] text-bad-ink" role="status">
+        <p className="text-[13px] text-bad-ink" role="alert">
           {message}
         </p>
       ) : null}

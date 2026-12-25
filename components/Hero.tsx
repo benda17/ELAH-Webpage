@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { DavePeek } from "./Dave";
 import HeroNewsletterForm from "./HeroNewsletterForm";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 const CHECKS = ["visitor", "task", "forks", "loyalty", "honesty", "decision"] as const;
 type Check = (typeof CHECKS)[number];
@@ -66,16 +67,23 @@ const HOLD_MS = 3200;
 
 export default function Hero() {
   const [index, setIndex] = useState(0);
-  const [step, setStep] = useState(0);
+  const [tick, setStep] = useState(0);
+  // null until the visitor presses Pause or Play; until then it runs unless they asked for less motion.
+  const [playing, setPlaying] = useState<boolean | null>(null);
+  const reduced = useReducedMotion();
+  const running = playing ?? !reduced;
   const s = SCENARIOS[index];
   const stopAt = s.failAt
     ? CHECKS.indexOf(s.failAt) + 1
     : s.stopAt
       ? CHECKS.indexOf(s.stopAt) + 1
       : CHECKS.length;
+  // With reduced motion and nothing pressed, show one finished screening.
+  const step = reduced && playing === null ? stopAt + 1 : tick;
   const done = step > stopAt;
 
   useEffect(() => {
+    if (!running) return;
     const t = setTimeout(
       () => {
         if (done) {
@@ -88,7 +96,7 @@ export default function Hero() {
       done ? HOLD_MS : step === 0 ? 700 : STEP_MS,
     );
     return () => clearTimeout(t);
-  }, [step, done]);
+  }, [step, done, running]);
 
   const tone =
     s.status === "admit" || s.status === "passed_human" ? "emerald" : s.status === "test_further" ? "amber" : "rose";
@@ -168,11 +176,20 @@ export default function Hero() {
 
           <aside
             className="glass relative z-10 mt-8 w-full max-w-[340px] rounded-2xl p-4 shadow-card lg:mb-2 lg:mt-36 lg:w-[300px] lg:self-end"
-            aria-live="polite"
+            aria-label="Example screenings"
           >
             <div className="flex items-center justify-between">
               <p className="mono text-[10px] uppercase tracking-[0.18em] text-brand-soft">Live screening</p>
-              <span className="mono text-[10px] text-dim">{String(index + 1).padStart(2, "0")}/05</span>
+              <div className="flex items-center gap-2">
+                <span className="mono text-[10px] text-dim">{String(index + 1).padStart(2, "0")}/05</span>
+                <button
+                  type="button"
+                  onClick={() => setPlaying(!running)}
+                  className="mono min-h-[24px] rounded-full border border-line-2 px-2.5 text-[10px] text-muted hover:text-ink"
+                >
+                  {running ? "Pause" : "Play"}
+                </button>
+              </div>
             </div>
             <div className="mono mt-3 rounded-lg border border-line bg-sunk px-3 py-2 text-[11px] leading-relaxed">
               <p className="truncate text-ink-2">GET {s.page}</p>

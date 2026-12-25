@@ -15,6 +15,7 @@ export default function Home() {
   return (
     <main className="landing min-h-screen overflow-x-clip bg-bg text-ink">
       <Navigation />
+      <div id="content" tabIndex={-1} />
       <Hero />
       <CaptchaBreak />
       {/* <Apact /> */}

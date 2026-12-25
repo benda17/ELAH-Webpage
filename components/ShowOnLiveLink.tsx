@@ -12,7 +12,12 @@ export default function ShowOnLiveLink({ children }: { children: ReactNode }) {
     const show = () => {
       setOpen(true);
       requestAnimationFrame(() =>
-        requestAnimationFrame(() => document.getElementById("live")?.scrollIntoView({ behavior: "smooth" })),
+        requestAnimationFrame(() => {
+          const section = document.getElementById("live");
+          const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          section?.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+          section?.focus({ preventScroll: true });
+        }),
       );
     };
     const onHash = () => {

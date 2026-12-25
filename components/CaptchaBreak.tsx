@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Reveal from "./Reveal";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 /** Tiles of the street scene that contain traffic lights. */
 const TARGETS = [1, 4, 5];
@@ -31,6 +32,8 @@ const SCRIPT: Frame[] = [
   { at: 9800 },
 ];
 
+const END = SCRIPT[SCRIPT.length - 1].at;
+
 const FACTS = [
   {
     stat: "≈100%",
@@ -50,10 +53,14 @@ const FACTS = [
 ];
 
 export default function CaptchaBreak() {
-  const [t, setT] = useState(0);
+  const [elapsed, setT] = useState(0);
   const [run, setRun] = useState(0);
   const [visible, setVisible] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  const finished = useRef(false);
+  const reduced = useReducedMotion();
+  // With reduced motion there is no animation: the story is shown as it ends.
+  const t = reduced ? END : elapsed;
 
   useEffect(() => {
     const el = ref.current;
@@ -63,21 +70,33 @@ export default function CaptchaBreak() {
     return () => io.disconnect();
   }, []);
 
+  // Plays once when it scrolls into view; "Replay" plays it again.
   useEffect(() => {
-    if (!visible) return;
+    if (!visible || reduced || finished.current) return;
     const start = Date.now();
     setT(0);
     const timer = setInterval(() => {
-      const el = Date.now() - start;
-      if (el > SCRIPT[SCRIPT.length - 1].at) {
+      const passedMs = Math.min(Date.now() - start, END);
+      if (passedMs === END) finished.current = true;
+      if (finished.current) {
         clearInterval(timer);
-        setRun((r) => r + 1);
+        setT(END);
         return;
       }
-      setT(el);
+      setT(passedMs);
     }, 50);
     return () => clearInterval(timer);
-  }, [visible, run]);
+  }, [visible, run, reduced]);
+
+  const skipOrReplay = () => {
+    if (t < END) {
+      finished.current = true;
+      setT(END);
+    } else {
+      finished.current = false;
+      setRun((r) => r + 1);
+    }
+  };
 
   let cursor: [number, number] = [86, 92];
   let phase: Phase = "idle";
@@ -116,7 +135,11 @@ export default function CaptchaBreak() {
         </Reveal>
 
         <div ref={ref} className="mt-14 grid gap-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
-          <div className="glass relative overflow-hidden rounded-3xl p-2">
+          <div
+            role="img"
+            aria-label="Animation: an AI agent ticks “I’m not a robot”, solves a traffic-light image puzzle and is accepted as human."
+            className="glass relative overflow-hidden rounded-3xl p-2"
+          >
             <div className="flex items-center gap-1.5 px-3 py-2.5">
               <span className="h-2.5 w-2.5 rounded-full bg-ov/15" />
               <span className="h-2.5 w-2.5 rounded-full bg-ov/15" />
@@ -141,7 +164,7 @@ export default function CaptchaBreak() {
                   ) : null}
                 </span>
                 <span className="text-[15px]">I’m not a robot</span>
-                <span className="mono ml-auto text-right text-[8px] leading-tight text-[#8a93a3]">
+                <span className="mono ml-auto text-right text-[8px] leading-tight text-[#5b6472]">
                   CAPTCHA
                   <br />
                   Privacy · Terms
@@ -207,7 +230,18 @@ export default function CaptchaBreak() {
 
           <div className="flex flex-col gap-5">
             <div className="glass flex min-h-[260px] flex-1 flex-col rounded-3xl p-5">
-              <p className="mono text-[10px] uppercase tracking-[0.2em] text-dim">agent.log</p>
+              <div className="flex items-center justify-between gap-3">
+                <p className="mono text-[10px] uppercase tracking-[0.2em] text-dim">agent.log</p>
+                {reduced ? null : (
+                  <button
+                    type="button"
+                    onClick={skipOrReplay}
+                    className="mono min-h-[24px] rounded-full border border-line-2 px-3 text-[11px] text-muted hover:text-ink"
+                  >
+                    {t < END ? "Skip animation" : "Replay animation"}
+                  </button>
+                )}
+              </div>
               <ul className="mono mt-3 flex-1 space-y-1.5 text-[12px] leading-relaxed">
                 {logs.map((line, i) => (
                   <li
