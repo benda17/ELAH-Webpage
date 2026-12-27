@@ -1,4 +1,5 @@
 import Reveal from "./Reveal";
+import Spot from "./Spot";
 import { DEMO_BOOKING_URL, DEMO_CRM_URL } from "@/lib/links";
 
 const DEMOS = [
@@ -37,11 +38,12 @@ export default function LiveDemos() {
         <div className="mt-14 grid gap-5 md:grid-cols-2">
           {DEMOS.map((demo) => (
             <Reveal key={demo.href}>
+              <Spot className="h-full !p-0">
               <a
                 href={demo.href}
                 target="_blank"
                 rel="noopener"
-                className="group flex h-full flex-col rounded-3xl border border-line bg-ov/[0.025] p-7 transition-colors duration-300 hover:border-brand/60 hover:bg-brand/[0.08] sm:p-8"
+                className="group flex h-full flex-col rounded-3xl p-7 sm:p-8"
               >
                 <span className="mono text-[11px] uppercase tracking-[0.18em] text-brand-soft">{demo.kind}</span>
                 <h3 className="mt-3 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{demo.name}</h3>
@@ -54,6 +56,7 @@ export default function LiveDemos() {
                   <span aria-hidden className="transition group-hover:translate-x-0.5">↗</span>
                 </span>
               </a>
+              </Spot>
             </Reveal>
           ))}
         </div>

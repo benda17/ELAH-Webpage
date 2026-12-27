@@ -1,7 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 import Reveal from "./Reveal";
+import SpotlightCard from "./reactbits/SpotlightCard";
+
+gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const CHECKS = [
   {
@@ -54,6 +60,31 @@ const REQUEST: [string, string][] = [
 export default function Verifies() {
   const [active, setActive] = useState<number | null>(null);
   const lit = active === null ? [] : (CHECKS[active].lines as readonly number[]);
+  const grid = useRef<HTMLDivElement>(null);
+  // Once someone points at a check themselves, scrolling stops moving the highlight.
+  const taken = useRef(false);
+
+  useGSAP(
+    () => {
+      const media = gsap.matchMedia();
+      media.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
+        ScrollTrigger.create({
+          trigger: grid.current,
+          start: "top 70%",
+          end: "bottom 45%",
+          onUpdate: (self) => {
+            if (!taken.current) setActive(Math.min(CHECKS.length - 1, Math.floor(self.progress * CHECKS.length)));
+          },
+        });
+      });
+    },
+    { scope: grid },
+  );
+
+  const point = (i: number) => {
+    taken.current = true;
+    setActive(i);
+  };
 
   return (
     <section id="verifies" className="relative scroll-mt-24 border-t border-line px-6 py-28 sm:py-32">
@@ -65,31 +96,44 @@ export default function Verifies() {
           </h2>
         </Reveal>
 
-        <div className="mt-14 grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+        <div ref={grid} className="mt-14 grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <ul className="grid gap-3 sm:grid-cols-2">
             {CHECKS.map((check, i) => (
               <li
                 key={check.name}
                 tabIndex={0}
-                onMouseEnter={() => setActive(i)}
-                onFocus={() => setActive(i)}
-                className={`rounded-2xl border p-5 transition-colors duration-300 ${
-                  active === i ? "border-brand/60 bg-brand/10" : "border-line bg-ov/[0.025]"
-                }`}
+                onMouseEnter={() => point(i)}
+                onFocus={() => point(i)}
+                className="rounded-2xl"
               >
-                <span className="mono text-[11px] text-brand-soft">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="mt-2 text-[17px] font-semibold tracking-tight text-ink">{check.name}</h3>
-                <p className="mt-1.5 text-[14px] leading-relaxed text-muted">{check.body}</p>
+                <SpotlightCard
+                  className={`h-full !rounded-2xl !p-5 transition-colors duration-300 ${
+                    active === i ? "!bg-[color-mix(in_srgb,var(--brand)_10%,var(--panel))]" : ""
+                  }`}
+                  spotlightColor="var(--brand)"
+                  intensity={0.22}
+                  style={
+                    {
+                      "--spotlight-card-surface": "var(--panel)",
+                      "--spotlight-card-border": active === i ? "var(--brand)" : "var(--line)",
+                      "--spotlight-card-shadow": "var(--shadow)",
+                    } as React.CSSProperties
+                  }
+                >
+                  <span className="mono text-[11px] text-brand-soft">{String(i + 1).padStart(2, "0")}</span>
+                  <h3 className="mt-2 text-[17px] font-semibold tracking-tight text-ink">{check.name}</h3>
+                  <p className="mt-1.5 text-[14px] leading-relaxed text-muted">{check.body}</p>
+                </SpotlightCard>
               </li>
             ))}
           </ul>
 
-          <Reveal delay={120} className="glass relative overflow-hidden rounded-3xl">
+          <Reveal delay={120} className="glass relative flex flex-col overflow-hidden rounded-3xl">
             <div className="flex items-center justify-between border-b border-line px-5 py-3">
               <p className="mono text-[10px] uppercase tracking-[0.2em] text-dim">Signals your site receives</p>
               <p className="mono text-[10px] text-dim">point at a check</p>
             </div>
-            <pre tabIndex={0} aria-label="Example of the signals your site receives" className="mono overflow-x-auto px-2 py-4 text-[12px] leading-[1.9]">
+            <pre tabIndex={0} aria-label="Example of the signals your site receives" className="mono flex-1 overflow-x-auto px-2 py-4 text-[12px] leading-[1.9]">
               {REQUEST.map(([line, color], i) => (
                 <div
                   key={i}

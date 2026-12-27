@@ -110,7 +110,7 @@ export default function RootLayout({
       </head>
       <body>
         <noscript>
-          <style>{".reveal{opacity:1;transform:none}"}</style>
+          <style>{".reveal{opacity:1;transform:none}.split-parent{visibility:visible!important}"}</style>
         </noscript>
         <a href="#content" className="skip-link">
           Skip to content

@@ -1,5 +1,6 @@
 import Logo from "./Logo";
 import Reveal from "./Reveal";
+import Magnet from "./reactbits/Magnet";
 
 export default function CTA() {
   return (
@@ -20,13 +21,15 @@ export default function CTA() {
               We put APACT on your site with you and read the first agent report together.
             </p>
             <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <Magnet padding={70} magnetStrength={4}>
               <a
                 href="/demo"
-                className="group inline-flex items-center justify-center gap-2 rounded-full bg-button px-7 py-3.5 text-[15px] font-semibold text-white shadow-button transition hover:-translate-y-0.5 hover:bg-brand-hover"
+                className="group inline-flex items-center justify-center gap-2 rounded-full bg-button px-7 py-3.5 text-[15px] font-semibold text-white shadow-button transition-colors hover:bg-brand-hover"
               >
                 Talk to ELAH
                 <span aria-hidden className="transition group-hover:translate-x-0.5">→</span>
               </a>
+              </Magnet>
             </div>
           </div>
         </Reveal>
@@ -35,6 +38,7 @@ export default function CTA() {
         <Logo size="sm" />
         <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-1 text-sm text-dim">
           <a href="/#live" className="py-1 hover:text-ink">Live demos</a>
+          <a href="/#faq" className="py-1 hover:text-ink">Questions</a>
           <a href="/demo" className="py-1 hover:text-ink">Design partners</a>
           <a href="/terms" className="py-1 hover:text-ink">Beta terms</a>
           <a href="/privacy" className="py-1 hover:text-ink">Privacy</a>

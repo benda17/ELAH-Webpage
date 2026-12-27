@@ -8,6 +8,7 @@ import { LOGIN_URL, SIGNUP_URL, XRAY_URL } from "@/lib/links";
 const LINKS = [
   { href: "/#apact", label: "APACT" },
   // { href: "/#flow", label: "How it works" }, // hidden with the "How ELAH works" section
+  { href: "/#visit", label: "How it works" },
   { href: "/#live", label: "Live demos" },
 ];
 
@@ -33,25 +34,25 @@ export default function Navigation() {
           <Logo size="sm" />
         </a>
 
-        <div className="hidden items-center gap-1 lg:flex">
+        <div className="hidden items-center gap-0.5 lg:flex xl:gap-1">
           {LINKS.map((link) => (
-            <a key={link.href} href={link.href} className="rounded-full px-[13px] py-[7px] text-[13.5px] font-medium text-muted transition hover:text-ink">
+            <a key={link.href} href={link.href} className={`${link.href === "/#apact" ? "hidden xl:inline-block " : ""}whitespace-nowrap rounded-full px-[9px] py-[7px] xl:px-[13px] text-[13.5px] font-medium text-muted transition hover:text-ink`}>
               {link.label}
             </a>
           ))}
-          <a href={XRAY_URL} className="rounded-full px-[13px] py-[7px] text-[13.5px] font-medium text-muted transition hover:text-ink">
+          <a href={XRAY_URL} className="whitespace-nowrap rounded-full px-[9px] py-[7px] xl:px-[13px] text-[13.5px] font-medium text-muted transition hover:text-ink">
             Scan your page for agents
           </a>
-          <a href={LOGIN_URL} className="rounded-full px-[13px] py-[7px] text-[13.5px] font-medium text-muted transition hover:text-ink">
+          <a href={LOGIN_URL} className="whitespace-nowrap rounded-full px-[9px] py-[7px] xl:px-[13px] text-[13.5px] font-medium text-muted transition hover:text-ink">
             Sign in
           </a>
           <ThemeSwitch className="ml-2" />
-          <a href={SIGNUP_URL} className="ml-2 rounded-full border border-line-2 px-[14px] py-1.5 text-[13px] font-semibold text-ink-2 transition hover:text-ink">
+          <a href={SIGNUP_URL} className="ml-2 whitespace-nowrap rounded-full border border-line-2 px-[14px] py-1.5 text-[13px] font-semibold text-ink-2 transition hover:text-ink">
             Start free
           </a>
           <a
             href="/demo"
-            className="ml-2 rounded-full bg-button px-[14px] py-1.5 text-[13px] font-semibold text-white shadow-button transition hover:bg-brand-hover"
+            className="ml-2 whitespace-nowrap rounded-full bg-button px-[14px] py-1.5 text-[13px] font-semibold text-white shadow-button transition hover:bg-brand-hover"
           >
             Become a design partner
           </a>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
+import { scrollToTarget } from "@/lib/smooth-scroll";
 
 // The live demos stay out of sight until a visitor asks for them: pressing "Live demos" in the menu (or the same
 // link in the footer), or arriving on a /#live link. The section is hidden, not removed, so it opens in place.
@@ -14,9 +15,9 @@ export default function ShowOnLiveLink({ children }: { children: ReactNode }) {
       requestAnimationFrame(() =>
         requestAnimationFrame(() => {
           const section = document.getElementById("live");
-          const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-          section?.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
-          section?.focus({ preventScroll: true });
+          if (!section) return;
+          scrollToTarget(section);
+          section.focus({ preventScroll: true });
         }),
       );
     };

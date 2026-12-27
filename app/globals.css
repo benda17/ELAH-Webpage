@@ -72,6 +72,12 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+/* Lenis drives the scroll itself, and the browser's smooth scrolling would fight it. !important because
+   ScrollTrigger writes the value it first read back onto <html> every time it re-measures. */
+html.lenis {
+  scroll-behavior: auto !important;
+}
+
 body {
   min-height: 100vh;
   color: var(--ink);
@@ -458,4 +464,25 @@ body::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-event
   .text-glow-white {
     text-shadow: none;
   }
+}
+
+/* FAQ: opens and closes smoothly where the browser can animate to the content's height. */
+.faq {
+  interpolate-size: allow-keywords;
+}
+.faq::details-content {
+  height: 0;
+  overflow: clip;
+  transition: height 0.35s ease, content-visibility 0.35s allow-discrete;
+}
+.faq[open]::details-content {
+  height: auto;
+}
+
+/* A strike-through that can be drawn: the line is a background, so its width animates. */
+.struck {
+  text-decoration: line-through transparent;
+  background: linear-gradient(var(--bad), var(--bad)) 0 55% / 100% 2px no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
