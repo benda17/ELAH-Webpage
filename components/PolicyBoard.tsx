@@ -42,12 +42,13 @@ export default function PolicyBoard() {
     <section id="policy" className="relative scroll-mt-24 border-t border-line px-6 py-28 sm:py-32">
       <div className="mx-auto max-w-[1200px]">
         <Reveal>
-          <h2 className="max-w-3xl text-balance text-4xl font-semibold leading-[1.05] tracking-[-0.02em] text-ink sm:text-6xl">
+          <p className="mono text-[11px] uppercase tracking-[0.22em] text-brand-soft">Your agent policy</p>
+          <h2 className="mt-4 max-w-3xl text-balance text-4xl font-semibold leading-[1.05] tracking-[-0.02em] text-ink sm:text-6xl">
             Set the rules. Watch what an agent gets.
           </h2>
           <p className="mt-5 max-w-2xl text-[17px] leading-relaxed text-muted">
             Choose what agents may do on your site, then switch between a loyal agent and one that broke its task.
-            People are never asked anything.
+            A “confirm” rule means a person has to approve before it happens.
           </p>
         </Reveal>
 

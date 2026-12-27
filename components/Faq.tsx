@@ -34,7 +34,8 @@ export default function Faq() {
     <section id="faq" className="relative scroll-mt-24 border-t border-line px-6 py-28 sm:py-32">
       <div className="mx-auto grid max-w-[1200px] gap-12 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)]">
         <Reveal>
-          <h2 className="text-balance text-4xl font-semibold leading-[1.05] tracking-[-0.02em] text-ink sm:text-5xl">
+          <p className="mono text-[11px] uppercase tracking-[0.22em] text-brand-soft">Questions</p>
+          <h2 className="mt-4 text-balance text-4xl font-semibold leading-[1.05] tracking-[-0.02em] text-ink sm:text-6xl">
             Questions site owners ask.
           </h2>
           <p className="mt-5 text-[15px] leading-relaxed text-muted">

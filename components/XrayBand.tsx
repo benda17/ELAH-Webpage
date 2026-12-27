@@ -49,7 +49,8 @@ export default function XrayBand() {
     <section id="xray" className="relative scroll-mt-24 border-t border-line px-6 py-28 sm:py-32">
       <div className="mx-auto grid max-w-[1200px] items-center gap-14 lg:grid-cols-2">
         <Reveal>
-          <h2 className="max-w-xl text-balance text-4xl font-semibold leading-[1.05] tracking-[-0.02em] text-ink sm:text-5xl">
+          <p className="mono text-[11px] uppercase tracking-[0.22em] text-brand-soft">ELAH X-ray</p>
+          <h2 className="mt-4 max-w-xl text-balance text-4xl font-semibold leading-[1.05] tracking-[-0.02em] text-ink sm:text-6xl">
             See your page the way an AI agent does.
           </h2>
           <ul className="mt-8 space-y-4">
@@ -64,9 +65,9 @@ export default function XrayBand() {
             href={XRAY_URL}
             className="mt-9 inline-flex items-center rounded-full bg-button px-7 py-3.5 text-[15px] font-semibold text-white shadow-button transition hover:-translate-y-0.5 hover:bg-brand-hover"
           >
-            Scan your page for free
+            Scan your page
           </a>
-          <p className="mt-3 text-[13px] text-dim">ELAH X-ray. No signup.</p>
+          <p className="mt-3 text-[13px] text-dim">Free. No signup.</p>
         </Reveal>
 
         <div

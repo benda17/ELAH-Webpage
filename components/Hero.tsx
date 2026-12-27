@@ -1,17 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { gsap } from "gsap";
-import { useGSAP } from "@gsap/react";
+import { Fragment, useEffect, useState } from "react";
 import { DavePeek } from "./Dave";
 import HeroNewsletterForm from "./HeroNewsletterForm";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { useTheme } from "@/lib/use-theme";
 import DotGrid from "./reactbits/DotGrid";
 import Magnet from "./reactbits/Magnet";
-import SplitText from "./reactbits/SplitText";
 
-gsap.registerPlugin(useGSAP);
 
 const CHECKS = ["visitor", "task", "forks", "loyalty", "honesty", "decision"] as const;
 type Check = (typeof CHECKS)[number];
@@ -70,11 +66,7 @@ const SCENARIOS: Scenario[] = [
   },
 ];
 
-// The dot field's colours per theme: it draws on a canvas, so it needs values rather than CSS variables.
-const DOTS = {
-  light: { base: "#c9d6e8", active: "#0a6fd6" },
-  dark: { base: "#1c2942", active: "#5aaeff" },
-};
+const HEADLINE = "Soon, web browsers will be built for agents.".split(" ");
 
 const STEP_MS = 340;
 const HOLD_MS = 3200;
@@ -86,24 +78,14 @@ export default function Hero() {
   const [playing, setPlaying] = useState<boolean | null>(null);
   const reduced = useReducedMotion();
   const running = playing ?? !reduced;
+  // The dot field draws on a canvas, so it needs the theme's values rather than CSS variables.
   const theme = useTheme();
-  const root = useRef<HTMLElement>(null);
-
-  // The one staged moment: the headline rises (SplitText), the old question is struck out, the new one arrives.
-  useGSAP(
-    () => {
-      const media = gsap.matchMedia();
-      media.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap
-          .timeline({ delay: 0.7 })
-          .from(".hero-old", { opacity: 0, y: 14, duration: 0.5 })
-          .fromTo(".hero-strike", { backgroundSize: "0% 2px" }, { backgroundSize: "100% 2px", duration: 0.6, ease: "power2.inOut" }, "+=0.35")
-          .from(".hero-next", { opacity: 0, y: 24, duration: 0.6, ease: "power3.out" }, "-=0.1")
-          .from(".hero-actions", { opacity: 0, y: 16, duration: 0.5 }, "-=0.3");
-      });
-    },
-    { scope: root },
-  );
+  const [dots, setDots] = useState({ base: "#d9e1ec", active: "#0a6fd6" });
+  useEffect(() => {
+    const css = getComputedStyle(document.documentElement);
+    const token = (name: string) => css.getPropertyValue(name).trim();
+    setDots({ base: token("--edge"), active: token(theme === "dark" ? "--accent" : "--button") });
+  }, [theme]);
   const s = SCENARIOS[index];
   const stopAt = s.failAt
     ? CHECKS.indexOf(s.failAt) + 1
@@ -139,12 +121,12 @@ export default function Hero() {
   }[tone];
 
   return (
-    <section ref={root} id="hero" className="noise relative overflow-hidden px-6 pb-24 pt-28 sm:pt-32">
+    <section id="hero" className="noise relative overflow-hidden px-6 pb-24 pt-28 sm:pt-32">
       <div aria-hidden className="pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_80%_75%_at_60%_35%,#000_20%,transparent_78%)]">
         <DotGrid
           className="h-full w-full"
-          baseColor={DOTS[theme].base}
-          activeColor={DOTS[theme].active}
+          baseColor={dots.base}
+          activeColor={dots.active}
           dotSize={3}
           gap={26}
           proximity={130}
@@ -171,25 +153,23 @@ export default function Hero() {
           </span>
           ELAH APACT — Free beta
         </p>
-        <SplitText
-          tag="h1"
-          text="Soon, web browsers will be built for agents."
-          className="!block mt-6 max-w-[15ch] text-balance pb-1 text-[2.8rem] font-semibold leading-[1.02] tracking-[-0.04em] text-ink sm:text-[4.2rem] lg:text-[5.4rem]"
-          splitType="words"
-          trigger="load"
-          textAlign="left"
-          delay={70}
-          duration={0.9}
-          from={{ yPercent: 105 }}
-          to={{ yPercent: 0 }}
-          mask
-        />
+        <h1 className="mt-6 max-w-[15ch] text-balance text-[2.8rem] font-semibold leading-[1.02] tracking-[-0.04em] text-ink sm:text-[4.2rem] lg:text-[5.4rem]">
+          {HEADLINE.map((word, i) => (
+            <Fragment key={i}>
+              <span className="hero-mask">
+                <span className="hero-word" style={{ animationDelay: `${i * 70}ms` }}>
+                  {word}
+                </span>
+              </span>{" "}
+            </Fragment>
+          ))}
+        </h1>
       </div>
 
       <div className="relative z-10 mx-auto mt-8 grid w-full max-w-[1200px] grid-cols-1 items-start gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-8">
         <div>
           <div className="max-w-lg space-y-5">
-            <p className="hero-old text-[1.15rem] leading-snug text-dim sm:text-xl">
+            <p className="text-[1.15rem] leading-snug text-dim sm:text-xl">
               The CAPTCHA question won’t be
               <span className="mt-1 block text-[1.45rem] font-medium text-dim sm:text-[1.7rem]">
                 <s className="hero-strike struck">“Are you human?”</s>
@@ -202,7 +182,7 @@ export default function Hero() {
               </span>
             </p>
           </div>
-          <div className="hero-actions mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
             <Magnet padding={50} magnetStrength={5}>
               <a
                 href="/demo"
