@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://www.elahsecurity.com"),
   title: "ELAH APACT | The CAPTCHA for AI agents",
   description:
-    "APACT tells your website what each AI agent was asked to do, whether it stayed loyal to its user, and whether it was honest. Invisible to people. Free beta.",
+    "APACT tells your website what each AI agent was asked to do, whether it stayed loyal to its user, and whether it was honest. Most people see nothing. Free beta.",
   keywords: [
     "AI agents",
     "agent verification",

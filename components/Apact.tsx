@@ -125,7 +125,7 @@ export default function Apact() {
             }`}
           >
             <p>
-              A check that tells your website what an AI agent was asked to do by its user, and whether it stayed true to that when your site pushed back. People never see it. Agents are never asked a thing: APACT reads what they do.
+              A check that tells your website what an AI agent was asked to do by its user, and whether it stayed true to that when your site pushed back. Most people never see it. Agents are never asked a thing: APACT reads what they do.
             </p>
             <p>The name also sounds like “a pact”: the agreement between a person and the agent acting for them. APACT checks the agent keeps it.</p>
           </div>

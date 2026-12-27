@@ -11,7 +11,7 @@ const ROWS = [
   },
   {
     old: "Puzzles for everyone",
-    next: "Invisible to people, no questions for agents",
+    next: "No puzzles for most people, no questions for agents",
   },
 ] as const;
 
