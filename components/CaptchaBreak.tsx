@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Reveal from "./Reveal";
+import Spot from "./Spot";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 /** Tiles of the street scene that contain traffic lights. */
@@ -272,10 +273,12 @@ export default function CaptchaBreak() {
 
         <ul className="mt-5 grid gap-5 md:grid-cols-3">
           {FACTS.map((f, i) => (
-            <Reveal as="li" key={f.stat} delay={i * 90} className="glass rounded-3xl p-6">
+            <Reveal as="li" key={f.stat} delay={i * 90}>
+              <Spot className="h-full !p-6">
               <p className="text-3xl font-semibold tracking-tight text-ink">{f.stat}</p>
               <p className="mt-2 text-[14px] leading-relaxed text-muted">{f.body}</p>
               <p className="mono mt-4 text-[10px] uppercase leading-relaxed tracking-[0.12em] text-dim">{f.source}</p>
+              </Spot>
             </Reveal>
           ))}
         </ul>

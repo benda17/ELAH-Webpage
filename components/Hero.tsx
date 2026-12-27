@@ -1,9 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { DavePeek } from "./Dave";
 import HeroNewsletterForm from "./HeroNewsletterForm";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
+import { useTheme } from "@/lib/use-theme";
+import DotGrid from "./reactbits/DotGrid";
+
 
 const CHECKS = ["visitor", "task", "forks", "loyalty", "honesty", "decision"] as const;
 type Check = (typeof CHECKS)[number];
@@ -62,6 +65,8 @@ const SCENARIOS: Scenario[] = [
   },
 ];
 
+const HEADLINE = "Soon, web browsers will be built for agents.".split(" ");
+
 const STEP_MS = 340;
 const HOLD_MS = 3200;
 
@@ -72,6 +77,14 @@ export default function Hero() {
   const [playing, setPlaying] = useState<boolean | null>(null);
   const reduced = useReducedMotion();
   const running = playing ?? !reduced;
+  // The dot field draws on a canvas, so it needs the theme's values rather than CSS variables.
+  const theme = useTheme();
+  const [dots, setDots] = useState({ base: "#d9e1ec", active: "#0a6fd6" });
+  useEffect(() => {
+    const css = getComputedStyle(document.documentElement);
+    const token = (name: string) => css.getPropertyValue(name).trim();
+    setDots({ base: token("--edge"), active: token(theme === "dark" ? "--accent" : "--button") });
+  }, [theme]);
   const s = SCENARIOS[index];
   const stopAt = s.failAt
     ? CHECKS.indexOf(s.failAt) + 1
@@ -107,8 +120,18 @@ export default function Hero() {
   }[tone];
 
   return (
-    <section id="hero" className="noise relative overflow-hidden px-6 pb-24 pt-32 sm:pt-36">
-      <div aria-hidden className="grid-fade pointer-events-none absolute inset-0" />
+    <section id="hero" className="noise relative overflow-hidden px-6 pb-24 pt-28 sm:pt-32">
+      <div aria-hidden className="pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_80%_75%_at_60%_35%,#000_20%,transparent_78%)]">
+        <DotGrid
+          className="h-full w-full"
+          baseColor={dots.base}
+          activeColor={dots.active}
+          dotSize={3}
+          gap={26}
+          proximity={130}
+          strength={0.7}
+        />
+      </div>
       <div
         aria-hidden
         className="hero-glow pointer-events-none absolute -right-40 top-10 h-[760px] w-[760px] rounded-full opacity-70 blur-3xl"
@@ -121,26 +144,37 @@ export default function Hero() {
 
       <DavePeek />
 
-      <div className="relative z-10 mx-auto grid w-full max-w-[1200px] items-center gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-8">
-        <div className="animate-slide-up">
-          <p className="mono inline-flex max-w-[13.25rem] items-center gap-2.5 rounded-full border border-line-2 bg-ov/[0.04] px-3.5 py-1.5 text-[11px] uppercase tracking-[0.16em] text-brand-soft sm:max-w-none sm:tracking-[0.2em]">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-button opacity-70" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-button" />
-            </span>
-            ELAH APACT — Free beta
-          </p>
-          <h1 className="mt-7 max-w-xl text-balance text-[2.6rem] font-semibold leading-[1.02] tracking-[-0.035em] text-ink sm:text-5xl lg:text-[3.35rem]">
-            Soon, web browsers will be built for agents.
-          </h1>
-          <div className="mt-8 max-w-lg space-y-5">
+      <div className="relative z-10 mx-auto w-full max-w-[1200px]">
+        <p className="mono inline-flex max-w-[13.25rem] items-center gap-2.5 rounded-full border border-line-2 bg-panel px-3.5 py-1.5 text-[11px] uppercase tracking-[0.16em] text-brand-soft sm:max-w-none sm:tracking-[0.2em]">
+          <span className="relative flex h-2 w-2">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-button opacity-70" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-button" />
+          </span>
+          ELAH APACT — Free beta
+        </p>
+        <h1 className="mt-6 max-w-[15ch] text-balance text-[2.8rem] font-semibold leading-[1.02] tracking-[-0.04em] text-ink sm:text-[4.2rem] lg:text-[5.4rem]">
+          {HEADLINE.map((word, i) => (
+            <Fragment key={i}>
+              <span className="hero-mask">
+                <span className="hero-word" style={{ animationDelay: `${i * 70}ms` }}>
+                  {word}
+                </span>
+              </span>{" "}
+            </Fragment>
+          ))}
+        </h1>
+      </div>
+
+      <div className="relative z-10 mx-auto mt-8 grid w-full max-w-[1200px] grid-cols-1 items-start gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-8">
+        <div>
+          <div className="max-w-lg space-y-5">
             <p className="text-[1.15rem] leading-snug text-dim sm:text-xl">
               The CAPTCHA question won’t be
-              <span className="mt-1 block text-[1.45rem] font-medium text-dim line-through decoration-bad sm:text-[1.7rem]">
-                “Are you human?”
+              <span className="mt-1 block text-[1.45rem] font-medium text-dim sm:text-[1.7rem]">
+                <s className="hero-strike struck">“Are you human?”</s>
               </span>
             </p>
-            <p className="text-[1.15rem] leading-snug text-ink sm:text-xl">
+            <p className="hero-next text-[1.15rem] leading-snug text-ink sm:text-xl">
               It will be
               <span className="mt-1 block text-balance text-[1.65rem] font-semibold leading-tight tracking-[-0.02em] text-ink sm:text-[2rem]">
                 “Are you doing what a human requested from you?”
@@ -150,14 +184,14 @@ export default function Hero() {
           <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
             <a
               href="/demo"
-              className="group inline-flex items-center justify-center gap-2 rounded-full bg-button px-7 py-3.5 text-[15px] font-semibold text-white shadow-button transition hover:-translate-y-0.5 hover:bg-brand-hover"
+              className="group inline-flex items-center justify-center gap-2 rounded-full bg-button px-7 py-3.5 text-[15px] font-semibold text-white shadow-button transition-colors hover:bg-brand-hover"
             >
               Become a design partner
               <span aria-hidden className="transition group-hover:translate-x-0.5">→</span>
             </a>
             <a
-              href="#apact"
-              className="inline-flex items-center justify-center rounded-full border border-line-2 bg-ov/[0.03] px-7 py-3.5 text-[15px] font-medium text-ink-2 transition hover:border-dim hover:text-ink"
+              href="#visit"
+              className="inline-flex items-center justify-center rounded-full border border-line-2 bg-panel px-7 py-3.5 text-[15px] font-medium text-ink-2 transition hover:border-dim hover:text-ink"
             >
               See how it works
             </a>
@@ -165,7 +199,7 @@ export default function Hero() {
           <HeroNewsletterForm />
         </div>
 
-        <div className="relative mx-auto flex w-full max-w-[420px] items-center justify-center lg:mx-0 lg:min-h-[460px] lg:justify-end">
+        <div className="relative mx-auto flex w-full max-w-[420px] items-center justify-center lg:mx-0 lg:min-h-[420px] lg:justify-end">
           <div aria-hidden className="absolute left-1/2 top-1/2 hidden aspect-square w-[130%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-brand/20 sm:block" />
           <div aria-hidden className="absolute left-1/2 top-1/2 hidden aspect-square w-[104%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-line-2 [animation:spin_60s_linear_infinite] sm:block" />
           <div
@@ -175,7 +209,7 @@ export default function Hero() {
           />
 
           <aside
-            className="glass relative z-10 mt-8 w-full max-w-[340px] rounded-2xl p-4 shadow-card lg:mb-2 lg:mt-36 lg:w-[300px] lg:self-end"
+            className="glass relative z-10 mt-8 w-full max-w-[340px] rounded-2xl p-4 shadow-card lg:w-[320px]"
             aria-label="Example screenings"
           >
             <div className="flex items-center justify-between">

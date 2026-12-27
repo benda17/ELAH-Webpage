@@ -22,7 +22,7 @@ export default function CTA() {
             <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
               <a
                 href="/demo"
-                className="group inline-flex items-center justify-center gap-2 rounded-full bg-button px-7 py-3.5 text-[15px] font-semibold text-white shadow-button transition hover:-translate-y-0.5 hover:bg-brand-hover"
+                className="group inline-flex items-center justify-center gap-2 rounded-full bg-button px-7 py-3.5 text-[15px] font-semibold text-white shadow-button transition-colors hover:bg-brand-hover"
               >
                 Talk to ELAH
                 <span aria-hidden className="transition group-hover:translate-x-0.5">→</span>
