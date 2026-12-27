@@ -26,7 +26,8 @@ const SECTIONS = [
         If you subscribe to our newsletter, we collect your email address and your consent, and use them to send the
         newsletter. If you request a demo, we collect your name, work email and company, and your role and notes if you add
         them, and use them to arrange and hold the demo. These are kept in ELAH’s own internal dashboard, hosted on Vercel.
-        To unsubscribe or ask us to delete them, write to the address under “Your rights”.
+        We keep them until you ask us to delete them or unsubscribe. To do either, write to the address under “Your
+        rights”.
       </p>
     ),
   },
