@@ -117,7 +117,7 @@ export default function InstallPage() {
     <PageShell
       eyebrow="Install"
       title="Start with one line. Add server protection when you need it."
-      lead="The default is one script tag, about two minutes. Cloudflare, WordPress, Node and Python installs can also block and hold agents on your server. People see nothing, and if ELAH is down they are not stopped."
+      lead="The default is one script tag, about two minutes. Cloudflare, WordPress, Node and Python installs can also block and hold agents on your server. Most people see nothing, and if ELAH is down they are not stopped."
     >
       <InstallVideo />
       <h2 className="mb-5 mt-14 text-lg font-semibold tracking-tight text-ink">Start with the script tag</h2>

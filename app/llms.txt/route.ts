@@ -3,7 +3,7 @@ export const dynamic = "force-static";
 
 const BODY = `# ELAH
 
-> ELAH makes APACT, a gate that tells your website what each AI agent was asked to do, whether it stayed loyal to its user, and whether it was honest. It is invisible to people and asks agents no questions. APACT is a free beta.
+> ELAH makes APACT, a gate that tells your website what each AI agent was asked to do, whether it stayed loyal to its user, and whether it was honest. Agents are asked no questions. Most people see nothing; on sites that add the screening step, a person may be asked to press and hold a button. APACT is a free beta.
 
 APACT replaces "Are you human?" with "What was this agent asked to do, and is it still doing that?". It lets loyal agents through and holds the ones that break their task. It reports signed evidence to your site, and your policy decides.
 
