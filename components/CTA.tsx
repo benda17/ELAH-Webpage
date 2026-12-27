@@ -36,6 +36,8 @@ export default function CTA() {
         <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-1 text-sm text-dim">
           <a href="/#live" className="py-1 hover:text-ink">Live demos</a>
           <a href="/demo" className="py-1 hover:text-ink">Design partners</a>
+          <a href="/pricing" className="py-1 hover:text-ink">Pricing</a>
+          <a href="/install" className="py-1 hover:text-ink">Install</a>
           <a href="/terms" className="py-1 hover:text-ink">Beta terms</a>
           <a href="/privacy" className="py-1 hover:text-ink">Privacy</a>
         </nav>

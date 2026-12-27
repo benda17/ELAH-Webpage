@@ -26,7 +26,7 @@ APACT replaces "Are you human?" with "What was this agent asked to do, and is it
 
 ## Contact and status
 
-- [elahsecurity@gmail.com](mailto:elahsecurity@gmail.com): questions about the terms or your data
+- [hello@elahsecurity.com](mailto:hello@elahsecurity.com): questions about the terms or your data
 - [Status page](https://status.elahsecurity.com)
 `;
 

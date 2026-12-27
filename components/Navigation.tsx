@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Logo from "./Logo";
 import ThemeSwitch from "./ThemeSwitch";
-import { XRAY_URL } from "@/lib/links";
+import { LOGIN_URL, SIGNUP_URL, XRAY_URL } from "@/lib/links";
 
 const LINKS = [
   { href: "/#apact", label: "APACT" },
@@ -33,7 +33,7 @@ export default function Navigation() {
           <Logo size="sm" />
         </a>
 
-        <div className="hidden items-center gap-1 md:flex">
+        <div className="hidden items-center gap-1 lg:flex">
           {LINKS.map((link) => (
             <a key={link.href} href={link.href} className="rounded-full px-[13px] py-[7px] text-[13.5px] font-medium text-muted transition hover:text-ink">
               {link.label}
@@ -42,7 +42,13 @@ export default function Navigation() {
           <a href={XRAY_URL} className="rounded-full px-[13px] py-[7px] text-[13.5px] font-medium text-muted transition hover:text-ink">
             Scan your page for agents
           </a>
+          <a href={LOGIN_URL} className="rounded-full px-[13px] py-[7px] text-[13.5px] font-medium text-muted transition hover:text-ink">
+            Sign in
+          </a>
           <ThemeSwitch className="ml-2" />
+          <a href={SIGNUP_URL} className="ml-2 rounded-full border border-line-2 px-[14px] py-1.5 text-[13px] font-semibold text-ink-2 transition hover:text-ink">
+            Start free
+          </a>
           <a
             href="/demo"
             className="ml-2 rounded-full bg-button px-[14px] py-1.5 text-[13px] font-semibold text-white shadow-button transition hover:bg-brand-hover"
@@ -51,7 +57,7 @@ export default function Navigation() {
           </a>
         </div>
 
-        <div className="flex items-center gap-2 md:hidden">
+        <div className="flex items-center gap-2 lg:hidden">
         <ThemeSwitch />
         <button
           ref={toggleRef}
@@ -67,7 +73,7 @@ export default function Navigation() {
       </div>
 
       {open ? (
-        <div id="mobile-menu" className="mx-auto mt-2 max-w-[1200px] rounded-[22px] border border-line-2 bg-panel-2 px-6 py-5 shadow-card md:hidden">
+        <div id="mobile-menu" className="mx-auto mt-2 max-w-[1200px] rounded-[22px] border border-line-2 bg-panel-2 px-6 py-5 shadow-card lg:hidden">
           <div className="flex flex-col gap-4">
             {LINKS.map((link) => (
               <a key={link.href} href={link.href} className="text-sm text-ink-2" onClick={() => setOpen(false)}>
@@ -76,6 +82,12 @@ export default function Navigation() {
             ))}
             <a href={XRAY_URL} className="text-sm text-ink-2" onClick={() => setOpen(false)}>
               Scan your page for agents
+            </a>
+            <a href={LOGIN_URL} className="text-sm text-ink-2" onClick={() => setOpen(false)}>
+              Sign in
+            </a>
+            <a href={SIGNUP_URL} className="text-sm font-semibold text-brand-soft" onClick={() => setOpen(false)}>
+              Start free
             </a>
             <a href="/demo" className="text-sm font-semibold text-brand-soft" onClick={() => setOpen(false)}>
               Become a design partner

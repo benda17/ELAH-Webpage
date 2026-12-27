@@ -61,7 +61,7 @@ const SECTIONS = [
     title: "Contact",
     body: (
       <p>
-        Questions about these terms: <a href="mailto:elahsecurity@gmail.com" className="text-brand-soft underline underline-offset-2">elahsecurity@gmail.com</a>.
+        Questions about these terms: <a href="mailto:hello@elahsecurity.com" className="text-brand-soft underline underline-offset-2">hello@elahsecurity.com</a>.
       </p>
     ),
   },

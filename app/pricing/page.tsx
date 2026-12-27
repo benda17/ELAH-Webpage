@@ -17,9 +17,10 @@ const PLANS = [
     open: true,
     features: [
       "Up to 3 websites",
-      "Cloudflare Worker install, no code on your site",
-      "Agent report: tasks, loyalty, honesty, who decided",
-      "Agent policy at checkout: allow, check or confirm",
+      "Any website: Cloudflare, WordPress, your own frontend and backend, or a site builder",
+      "Agent traffic report: tasks, loyalty, honesty, who decided",
+      "Block any AI agent, or hold it at payments, sign-ups and data",
+      "Email alerts, CSV export, API and webhooks",
     ],
   },
   {
@@ -27,14 +28,14 @@ const PLANS = [
     price: "Coming soon",
     note: "for teams running several sites",
     open: false,
-    features: ["Up to 10 websites", "Longer report history", "Email alerts when an agent breaks its task", "Priority support"],
+    features: ["Up to 10 websites", "Priority support"],
   },
   {
     name: "Business",
     price: "Coming soon",
     note: "for platforms and agencies",
     open: false,
-    features: ["Many websites", "Report export and API access", "Custom agent policies per site", "A named contact at ELAH"],
+    features: ["Up to 100 websites", "Help setting up agent rules across your sites", "A named contact at ELAH"],
   },
 ];
 
