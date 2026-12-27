@@ -101,7 +101,9 @@ body::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-event
           mask-image: radial-gradient(ellipse 80% 55% at 50% 0%, #000 25%, transparent 75%); }
 
 ::selection { background: rgb(16 134 252 / .45); color: #fff; }
-:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; border-radius: 6px; }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+/* No weight of its own, so a rounded field or pill button keeps its shape when focused. */
+:where(:focus-visible) { border-radius: 6px; }
 
 /* Landing surfaces */
 .grid-fade {

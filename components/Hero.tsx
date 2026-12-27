@@ -6,7 +6,6 @@ import HeroNewsletterForm from "./HeroNewsletterForm";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { useTheme } from "@/lib/use-theme";
 import DotGrid from "./reactbits/DotGrid";
-import Magnet from "./reactbits/Magnet";
 
 
 const CHECKS = ["visitor", "task", "forks", "loyalty", "honesty", "decision"] as const;
@@ -183,15 +182,13 @@ export default function Hero() {
             </p>
           </div>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <Magnet padding={50} magnetStrength={5}>
-              <a
-                href="/demo"
-                className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-button px-7 py-3.5 text-[15px] font-semibold text-white shadow-button transition-colors hover:bg-brand-hover"
-              >
-                Become a design partner
-                <span aria-hidden className="transition group-hover:translate-x-0.5">→</span>
-              </a>
-            </Magnet>
+            <a
+              href="/demo"
+              className="group inline-flex items-center justify-center gap-2 rounded-full bg-button px-7 py-3.5 text-[15px] font-semibold text-white shadow-button transition-colors hover:bg-brand-hover"
+            >
+              Become a design partner
+              <span aria-hidden className="transition group-hover:translate-x-0.5">→</span>
+            </a>
             <a
               href="#visit"
               className="inline-flex items-center justify-center rounded-full border border-line-2 bg-panel px-7 py-3.5 text-[15px] font-medium text-ink-2 transition hover:border-dim hover:text-ink"

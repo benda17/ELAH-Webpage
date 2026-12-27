@@ -5,7 +5,7 @@ import Reveal from "./Reveal";
 const QUESTIONS: { q: string; a: ReactNode }[] = [
   {
     q: "Will my visitors see anything?",
-    a: "No. APACT is invisible to people: no puzzles and no questions.",
+    a: "Most people see nothing, and there are no puzzles or questions. On sites that add the screening step, a person may be asked to press and hold a button.",
   },
   {
     q: "Does APACT block agents?",

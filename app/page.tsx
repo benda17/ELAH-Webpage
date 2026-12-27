@@ -15,7 +15,8 @@ import TaskTicker from "@/components/TaskTicker";
 import VisitStory from "@/components/VisitStory";
 import PolicyBoard from "@/components/PolicyBoard";
 import XrayBand from "@/components/XrayBand";
-import Faq from "@/components/Faq";
+// The FAQ is hidden for now; restore this import, <Faq /> below and the "Questions" footer link in CTA to bring it back.
+// import Faq from "@/components/Faq";
 
 export default function Home() {
   return (
@@ -36,7 +37,7 @@ export default function Home() {
       <ShowOnLiveLink>
         <LiveDemos />
       </ShowOnLiveLink>
-      <Faq />
+      {/* <Faq /> */}
       <CTA />
     </main>
   );
